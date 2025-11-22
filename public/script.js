@@ -4,6 +4,7 @@ const chatBox = document.getElementById("chat-box");
 const themeToggleButton = document.getElementById("theme-toggle");
 const lightIcon = document.getElementById("theme-icon-light");
 const darkIcon = document.getElementById("theme-icon-dark");
+const welcomeScreen = document.getElementById("welcome-screen");
 
 // We will keep the conversation history here
 const conversation = [];
@@ -33,6 +34,9 @@ form.addEventListener("submit", async function (e) {
 
   const userMessage = input.value.trim();
   if (!userMessage) return;
+
+  // Hide welcome screen on first message
+  if (welcomeScreen) welcomeScreen.style.display = "none";
 
   // Add user message to conversation history and display it
   conversation.push({ role: "user", text: userMessage });
@@ -82,6 +86,7 @@ form.addEventListener("submit", async function (e) {
 function appendMessage(sender, text) {
   const msg = document.createElement("div");
   msg.classList.add("message", sender);
+  msg.classList.add("new-message"); // Add class for animation
   msg.textContent = text;
   chatBox.appendChild(msg);
   // Scroll to the bottom of the chat box
@@ -93,4 +98,15 @@ function appendMessage(sender, text) {
 document.addEventListener("DOMContentLoaded", () => {
   const savedTheme = localStorage.getItem("theme") || "light";
   applyTheme(savedTheme);
+
+  // Add event listeners to suggestion chips
+  const suggestionChips = document.querySelectorAll(".chip");
+  suggestionChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const message = chip.textContent;
+      input.value = message;
+      // Directly submit the form
+      form.dispatchEvent(new Event("submit", { cancelable: true }));
+    });
+  });
 });

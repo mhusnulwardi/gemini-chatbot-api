@@ -1,47 +1,48 @@
 /* CSS Variables for Theming */
 :root {
-  --body-bg: #d1d7db;
-  --chat-container-bg: #e5ddd5;
-  --chat-bg-image: url("https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png");
-  --header-bg: #ffffff;
-  --header-text: #111;
-  --user-bubble-bg: #dcf8c6;
-  --user-bubble-text: #111;
-  --bot-bubble-bg: #ffffff;
-  --bot-bubble-text: #333;
-  --form-bg: #f0f0f0;
-  --input-bg: #ffffff;
-  --input-border: #ccc;
+  /* Light Mode Palette (Navy Dominant) */
+  --body-bg: #f0f2f5;
+  --chat-container-bg: #e5e7eb;
+  --header-bg: #1a237e; /* Deep Navy */
+  --header-text: #ffffff;
+  --user-bubble-bg: #3949ab; /* Indigo */
+  --user-bubble-text: #ffffff;
+  --bot-bubble-bg: #f1f1f1;
+  --bot-bubble-text: #111;
+  --form-bg: #ffffff;
+  --input-bg: #f1f1f1;
+  --input-border: #d1d5db;
   --input-text: #111;
-  --send-button-bg: #007bff;
-  --send-button-hover-bg: #0056b3;
-  --scrollbar-thumb: #ccc;
-  --scrollbar-thumb-hover: #aaa;
+  --send-button-bg: #1a237e; /* Deep Navy */
+  --send-button-hover-bg: #283593;
+  --scrollbar-thumb: #c1c1c1;
+  --scrollbar-thumb-hover: #a8a8a8;
 }
 
 .dark-mode {
-  --body-bg: #131c21;
-  --chat-container-bg: #0d1418;
-  --chat-bg-image: url("https://i.redd.it/qwd83nc4xxf41.png"); /* Darker pattern */
-  --header-bg: #2a2f32;
+  /* Dark Mode Palette (Navy Dominant) */
+  --body-bg: #0f172a; /* Very Dark Slate/Navy */
+  --chat-container-bg: #1e293b; /* Dark Slate/Navy */
+  --header-bg: #1a237e; /* Deep Navy */
   --header-text: #e9edef;
-  --user-bubble-bg: #056162;
+  --user-bubble-bg: #3949ab; /* Indigo */
   --user-bubble-text: #e9edef;
-  --bot-bubble-bg: #2a2f32;
+  --bot-bubble-bg: #334155; /* Lighter Slate */
   --bot-bubble-text: #e9edef;
-  --form-bg: #1e2428;
-  --input-bg: #2a2f32;
-  --input-border: #374045;
+  --form-bg: #0f172a;
+  --input-bg: #1e293b;
+  --input-border: #475569;
   --input-text: #e9edef;
-  --send-button-bg: #00af9c;
-  --send-button-hover-bg: #00897b;
-  --scrollbar-thumb: #374045;
-  --scrollbar-thumb-hover: #4a545b;
+  --send-button-bg: #3949ab; /* Indigo */
+  --send-button-hover-bg: #5c6bc0;
+  --scrollbar-thumb: #475569;
+  --scrollbar-thumb-hover: #64748b;
 }
 
 /* General body styling */
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  transition: background-color 0.3s;
   background-color: var(--body-bg);
   margin: 0;
   display: flex;
@@ -55,7 +56,7 @@ body {
   width: 100%;
   max-width: 500px;
   height: 90vh;
-  background-color: var(--chat-container-bg);
+  background-color: var(--form-bg); /* Use form-bg for solid container color */
   border-radius: 12px;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
   display: flex;
@@ -65,15 +66,16 @@ body {
 
 /* Chat Header */
 .chat-header {
-  background: var(--header-bg);
+  background-color: var(--header-bg);
   color: var(--header-text);
-  padding: 15px 20px;
+  padding: 12px 20px;
   border-bottom: 1px solid #ddd;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
   z-index: 1;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  transition: background-color 0.3s, color 0.3s;
 }
 
 .chat-header h1 {
@@ -93,12 +95,13 @@ body {
   fill: currentColor;
 }
 
+/* Reverted Theme Toggle Button */
 #theme-toggle {
   background: none;
   border: none;
   cursor: pointer;
   padding: 5px;
-  color: var(--header-text);
+  color: inherit; /* Inherit color from header */
 }
 
 #theme-toggle svg {
@@ -118,6 +121,50 @@ body {
   gap: 12px;
 }
 
+/* Welcome Screen Styles */
+#welcome-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  height: 100%;
+  color: var(--bot-bubble-text);
+}
+
+.welcome-logo {
+  width: 60px;
+  height: 60px;
+  color: var(--send-button-bg);
+  margin-bottom: 1rem;
+}
+
+#welcome-screen h2 {
+  font-size: 1.5rem;
+  margin: 0 0 1.5rem 0;
+}
+
+.suggestion-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.chip {
+  background-color: var(--bot-bubble-bg);
+  color: var(--bot-bubble-text);
+  border: 1px solid var(--input-border);
+  border-radius: 18px;
+  padding: 8px 15px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.chip:hover {
+  background-color: var(--input-bg);
+}
+
 /* Custom Scrollbar */
 .chat-box::-webkit-scrollbar {
   width: 6px;
@@ -132,11 +179,12 @@ body {
 
 /* General message bubble style */
 .message {
-  padding: 12px 18px;
-  border-radius: 20px;
+  padding: 10px 15px;
+  border-radius: 18px;
   max-width: 80%;
   line-height: 1.4;
   word-wrap: break-word;
+  position: relative;
   box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
 }
 
@@ -146,6 +194,23 @@ body {
   color: var(--user-bubble-text);
   align-self: flex-end;
   border-bottom-right-radius: 5px;
+}
+
+/* Bubble tail for user */
+.user::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: -8px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 10px 0 0 15px;
+  border-color: transparent transparent transparent var(--user-bubble-bg);
+}
+
+.dark-mode .user::after {
+  border-color: transparent transparent transparent var(--user-bubble-bg);
 }
 
 /* Styling for markdown content inside bot message */
@@ -175,11 +240,40 @@ body {
   border-bottom-left-radius: 5px;
 }
 
+/* Bubble tail for bot */
+.bot::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -8px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 10px 15px 0 0;
+  border-color: transparent var(--bot-bubble-bg) transparent transparent;
+}
+
+.dark-mode .bot::after {
+  border-color: transparent var(--bot-bubble-bg) transparent transparent;
+}
+
+/* New message animation */
+@keyframes fadeInSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Form styling */
 #chat-form {
   display: flex;
   padding: 15px;
-  border-top: 1px solid #ddd;
+  border-top: 1px solid var(--input-border);
   background-color: var(--form-bg);
 }
 
@@ -251,5 +345,21 @@ body {
   }
   100% {
     opacity: 0.2;
+  }
+}
+
+/* Responsive Design for Mobile */
+@media (max-width: 500px) {
+  body {
+    align-items: flex-start;
+  }
+  .chat-container {
+    height: 100vh;
+    max-width: 100%;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .chat-header {
+    border-radius: 0;
   }
 }
