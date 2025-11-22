@@ -1,0 +1,255 @@
+/* CSS Variables for Theming */
+:root {
+  --body-bg: #d1d7db;
+  --chat-container-bg: #e5ddd5;
+  --chat-bg-image: url("https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png");
+  --header-bg: #ffffff;
+  --header-text: #111;
+  --user-bubble-bg: #dcf8c6;
+  --user-bubble-text: #111;
+  --bot-bubble-bg: #ffffff;
+  --bot-bubble-text: #333;
+  --form-bg: #f0f0f0;
+  --input-bg: #ffffff;
+  --input-border: #ccc;
+  --input-text: #111;
+  --send-button-bg: #007bff;
+  --send-button-hover-bg: #0056b3;
+  --scrollbar-thumb: #ccc;
+  --scrollbar-thumb-hover: #aaa;
+}
+
+.dark-mode {
+  --body-bg: #131c21;
+  --chat-container-bg: #0d1418;
+  --chat-bg-image: url("https://i.redd.it/qwd83nc4xxf41.png"); /* Darker pattern */
+  --header-bg: #2a2f32;
+  --header-text: #e9edef;
+  --user-bubble-bg: #056162;
+  --user-bubble-text: #e9edef;
+  --bot-bubble-bg: #2a2f32;
+  --bot-bubble-text: #e9edef;
+  --form-bg: #1e2428;
+  --input-bg: #2a2f32;
+  --input-border: #374045;
+  --input-text: #e9edef;
+  --send-button-bg: #00af9c;
+  --send-button-hover-bg: #00897b;
+  --scrollbar-thumb: #374045;
+  --scrollbar-thumb-hover: #4a545b;
+}
+
+/* General body styling */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--body-bg);
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Main chat container */
+.chat-container {
+  width: 100%;
+  max-width: 500px;
+  height: 90vh;
+  background-color: var(--chat-container-bg);
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Chat Header */
+.chat-header {
+  background: var(--header-bg);
+  color: var(--header-text);
+  padding: 15px 20px;
+  border-bottom: 1px solid #ddd;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-header h1 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.chat-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ai-icon {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+
+#theme-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  color: var(--header-text);
+}
+
+#theme-toggle svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+/* Chat box where messages appear */
+.chat-box {
+  flex-grow: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--chat-container-bg);
+  gap: 12px;
+}
+
+/* Custom Scrollbar */
+.chat-box::-webkit-scrollbar {
+  width: 6px;
+}
+.chat-box::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+.chat-box::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* General message bubble style */
+.message {
+  padding: 12px 18px;
+  border-radius: 20px;
+  max-width: 80%;
+  line-height: 1.4;
+  word-wrap: break-word;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+/* User message bubble */
+.user {
+  background-color: var(--user-bubble-bg);
+  color: var(--user-bubble-text);
+  align-self: flex-end;
+  border-bottom-right-radius: 5px;
+}
+
+/* Styling for markdown content inside bot message */
+.bot h1,
+.bot h2,
+.bot h3 {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+.bot ul,
+.bot ol {
+  padding-left: 20px;
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+.bot li {
+  margin-bottom: 4px;
+}
+.bot p {
+  margin: 0 0 8px 0;
+}
+/* Bot message bubble */
+.bot {
+  background-color: var(--bot-bubble-bg);
+  color: var(--bot-bubble-text);
+  align-self: flex-start;
+  border-bottom-left-radius: 5px;
+}
+
+/* Form styling */
+#chat-form {
+  display: flex;
+  padding: 15px;
+  border-top: 1px solid #ddd;
+  background-color: var(--form-bg);
+}
+
+#user-input {
+  flex-grow: 1;
+  border: 1px solid var(--input-border);
+  background-color: var(--input-bg);
+  color: var(--input-text);
+  border-radius: 20px;
+  padding: 10px 15px;
+  font-size: 16px;
+  margin-right: 10px;
+  outline: none;
+  transition: border-color 0.2s, background-color 0.3s;
+}
+
+#user-input:focus {
+  border-color: var(--send-button-bg);
+}
+
+#chat-form button {
+  background-color: var(--send-button-bg);
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+#chat-form button:hover {
+  background-color: var(--send-button-hover-bg);
+}
+
+/* SVG icon inside button */
+#chat-form button svg {
+  width: 24px;
+  height: 24px;
+  fill: white;
+}
+
+/* "Thinking" indicator with animated dots */
+.thinking span {
+  animation-name: blink;
+  animation-duration: 1.4s;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+
+.thinking span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.thinking span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes blink {
+  0% {
+    opacity: 0.2;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.2;
+  }
+}
